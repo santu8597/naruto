@@ -1,0 +1,85 @@
+import Phaser from 'phaser'
+import { screenSize } from './gameConfig.json'
+
+export class GameOverUIScene extends Phaser.Scene {
+  constructor() {
+    super({
+      key: "GameOverUIScene",
+    })
+  }
+
+  init(data) {
+    this.currentLevelKey = data.currentLevelKey
+  }
+
+  create() {
+    // 暂停主游戏场景
+    this.scene.pause(this.currentLevelKey)
+    
+    // 创建半透明黑色遮罩
+    const screenWidth = screenSize.width.value
+    const screenHeight = screenSize.height.value
+    
+    this.add.rectangle(screenWidth / 2, screenHeight / 2, screenWidth, screenHeight, 0x000000, 0.7)
+    
+    // 播放游戏结束音效
+    this.sound.play("game_over_sound", { volume: 0.3 })
+    
+    // Game Over 文字
+    this.gameOverText = this.add.text(screenWidth / 2, screenHeight / 2 - 50, 'GAME OVER', {
+      fontFamily: 'RetroPixel, monospace',
+      fontSize: '64px',
+      fill: '#ff0000',
+      stroke: '#000000',
+      strokeThickness: 8,
+      align: 'center'
+    }).setOrigin(0.5, 0.5)
+    
+    // 重试提示
+    this.retryText = this.add.text(screenWidth / 2, screenHeight / 2 + 50, 'PRESS ENTER TO RETRY', {
+      fontFamily: 'RetroPixel, monospace',
+      fontSize: '24px',
+      fill: '#ffffff',
+      stroke: '#000000',
+      strokeThickness: 4,
+      align: 'center'
+    }).setOrigin(0.5, 0.5)
+    
+    // 添加闪烁动画
+    this.tweens.add({
+      targets: this.retryText,
+      alpha: 0.3,
+      duration: 1000,
+      ease: 'Sine.easeInOut',
+      yoyo: true,
+      repeat: -1
+    })
+    
+    // 设置输入监听
+    this.enterKey = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.ENTER)
+    this.spaceKey = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.SPACE)
+  }
+
+  update() {
+    if (Phaser.Input.Keyboard.JustDown(this.enterKey) || Phaser.Input.Keyboard.JustDown(this.spaceKey)) {
+      this.restartLevel()
+    }
+  }
+
+  restartLevel() {
+    // 播放点击音效
+    this.sound.play("ui_click_sound", { volume: 0.3 })
+    
+    // 停止当前关卡的背景音乐
+    const currentScene = this.scene.get(this.currentLevelKey)
+    if (currentScene && currentScene.backgroundMusic) {
+      currentScene.backgroundMusic.stop()
+    }
+    
+    // 停止并重启当前关卡
+    this.scene.stop(this.currentLevelKey)
+    this.scene.stop("UIScene")
+    this.scene.stop()
+    this.scene.start(this.currentLevelKey)
+  }
+}

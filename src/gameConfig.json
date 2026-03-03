@@ -1,0 +1,196 @@
+{
+  "screenSize": {
+    "width": {
+      "value": 1152,
+      "type": "number",
+      "description": "屏幕宽度"
+    },
+    "height": {
+      "value": 768,
+      "type": "number",
+      "description": "屏幕高度"
+    }
+  },
+  "debugConfig": {
+    "debug": {
+      "value": false,
+      "type": "boolean",
+      "description": "开启调试模式"
+    },
+    "debugShowBody": {
+      "value": false,
+      "type": "boolean",
+      "description": "显示碰撞体"
+    },
+    "debugShowStaticBody": {
+      "value": false,
+      "type": "boolean",
+      "description": "显示静态碰撞体"
+    },
+    "debugShowVelocity": {
+      "value": false,
+      "type": "boolean",
+      "description": "显示速度向量"
+    }
+  },
+  "renderConfig": {
+    "pixelArt": {
+      "value": true,
+      "type": "boolean",
+      "description": "是否启用像素艺术渲染"
+    }
+  },
+  "kakashiConfig": {
+    "walkSpeed": {
+      "value": 260,
+      "type": "number",
+      "description": "卡卡西行走速度"
+    },
+    "jumpPower": {
+      "value": 800,
+      "type": "number",
+      "description": "卡卡西跳跃力量"
+    },
+    "gravityY": {
+      "value": 1200,
+      "type": "number",
+      "description": "卡卡西重力"
+    },
+    "maxHealth": {
+      "value": 100,
+      "type": "number",
+      "description": "卡卡西最大血量"
+    },
+    "hurtingDuration": {
+      "value": 100,
+      "type": "number",
+      "description": "受伤僵直时间(毫秒)"
+    },
+    "invulnerableTime": {
+      "value": 2000,
+      "type": "number",
+      "description": "无敌时间(毫秒)"
+    },
+    "chidoriCooldown": {
+      "value": 5000,
+      "type": "number",
+      "description": "千鸟冷却时间(毫秒)"
+    },
+    "sharinganCooldown": {
+      "value": 8000,
+      "type": "number",
+      "description": "写轮眼冷却时间(毫秒)"
+    }
+  },
+  "narutoConfig": {
+    "walkSpeed": {
+      "value": 280,
+      "type": "number",
+      "description": "鸣人行走速度"
+    },
+    "jumpPower": {
+      "value": 850,
+      "type": "number",
+      "description": "鸣人跳跃力量"
+    },
+    "gravityY": {
+      "value": 1200,
+      "type": "number",
+      "description": "鸣人重力"
+    },
+    "maxHealth": {
+      "value": 120,
+      "type": "number",
+      "description": "鸣人最大血量"
+    },
+    "hurtingDuration": {
+      "value": 100,
+      "type": "number",
+      "description": "受伤僵直时间(毫秒)"
+    },
+    "invulnerableTime": {
+      "value": 2000,
+      "type": "number",
+      "description": "无敌时间(毫秒)"
+    },
+    "rasenganCooldown": {
+      "value": 6000,
+      "type": "number",
+      "description": "螺旋丸冷却时间(毫秒)"
+    },
+    "summoningCooldown": {
+      "value": 10000,
+      "type": "number",
+      "description": "通灵术冷却时间(毫秒)"
+    }
+  },
+  "sasukeConfig": {
+    "walkSpeed": {
+      "value": 300,
+      "type": "number",
+      "description": "佐助行走速度"
+    },
+    "jumpPower": {
+      "value": 820,
+      "type": "number",
+      "description": "佐助跳跃力量"
+    },
+    "gravityY": {
+      "value": 1200,
+      "type": "number",
+      "description": "佐助重力"
+    },
+    "maxHealth": {
+      "value": 90,
+      "type": "number",
+      "description": "佐助最大血量"
+    },
+    "hurtingDuration": {
+      "value": 100,
+      "type": "number",
+      "description": "受伤僵直时间(毫秒)"
+    },
+    "invulnerableTime": {
+      "value": 2000,
+      "type": "number",
+      "description": "无敌时间(毫秒)"
+    },
+    "chidoriCooldown": {
+      "value": 4000,
+      "type": "number",
+      "description": "千鸟冷却时间(毫秒)"
+    },
+    "sharinganCooldown": {
+      "value": 7000,
+      "type": "number",
+      "description": "写轮眼冷却时间(毫秒)"
+    }
+  },
+  "soundNinjaConfig": {
+    "walkSpeed": {
+      "value": 120,
+      "type": "number",
+      "description": "音忍者行走速度"
+    },
+    "maxHealth": {
+      "value": 40,
+      "type": "number",
+      "description": "音忍者最大血量"
+    },
+    "attackCooldown": {
+      "value": 4000,
+      "type": "number",
+      "description": "音忍者攻击冷却时间(毫秒)"
+    },
+    "patrolDistance": {
+      "value": 200,
+      "type": "number",
+      "description": "音忍者巡逻距离"
+    },
+    "detectionRange": {
+      "value": 300,
+      "type": "number",
+      "description": "音忍者发现玩家的距离"
+    }
+  }
+}
